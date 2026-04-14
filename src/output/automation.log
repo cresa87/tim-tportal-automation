@@ -1,0 +1,212 @@
+[2026-04-03T12:56:03.354Z] [INFO ] 📂 Lettura righe DB: C:\GIT_Repository\tim-tportal-automation\src\data\job_rows.json
+[2026-04-03T12:56:03.356Z] [INFO ] ✅ 1 righe abilitate lette dal DB
+[2026-04-03T12:56:03.357Z] [INFO ] 
+[2026-04-03T12:56:03.358Z] [INFO ] ╔══════════════════════════════════════════════════════╗
+[2026-04-03T12:56:03.358Z] [INFO ] ║   TIM T-PORTAL — Automazione Apertura Ticket         ║
+[2026-04-03T12:56:03.359Z] [INFO ] ╚══════════════════════════════════════════════════════╝
+[2026-04-03T12:56:03.361Z] [INFO ]    Portale:  https://itportal.telecomitalia.local/middleware/index.html
+[2026-04-03T12:56:03.362Z] [INFO ]    Utente:   X0231744
+[2026-04-03T12:56:03.364Z] [INFO ]    Righe DB: 1
+[2026-04-03T12:56:03.366Z] [INFO ] 
+[2026-04-03T12:56:03.887Z] [INFO ] 📂 Lettura righe DB: C:\GIT_Repository\tim-tportal-automation\src\data\job_rows.json
+[2026-04-03T12:56:03.888Z] [INFO ] ✅ 1 righe abilitate lette dal DB
+[2026-04-03T12:56:03.888Z] [INFO ] 
+[2026-04-03T12:56:03.888Z] [INFO ] ╔══════════════════════════════════════════════════════╗
+[2026-04-03T12:56:03.889Z] [INFO ] ║   TIM T-PORTAL — Automazione Apertura Ticket         ║
+[2026-04-03T12:56:03.889Z] [INFO ] ╚══════════════════════════════════════════════════════╝
+[2026-04-03T12:56:03.889Z] [INFO ]    Portale:  https://itportal.telecomitalia.local/middleware/index.html
+[2026-04-03T12:56:03.890Z] [INFO ]    Utente:   X0231744
+[2026-04-03T12:56:03.890Z] [INFO ]    Righe DB: 1
+[2026-04-03T12:56:03.890Z] [INFO ] 
+[2026-04-03T12:56:24.319Z] [INFO ] 
+[2026-04-03T12:56:24.320Z] [INFO ] ━━━ TICKET 1/1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[2026-04-03T12:56:24.320Z] [INFO ] 🌐 Navigazione verso: https://itportal.telecomitalia.local/middleware/index.html
+[2026-04-03T12:56:25.890Z] [DEBUG] ⏳ Attesa campo Username visibile...
+[2026-04-03T12:56:27.966Z] [INFO ] ✅ Pagina di login caricata e pronta
+[2026-04-03T12:56:27.972Z] [INFO ] 🔑 Inserimento credenziali per: X0231744
+[2026-04-03T12:56:28.245Z] [DEBUG] ✅ Username inserito: X0231744
+[2026-04-03T12:56:28.941Z] [DEBUG] ✅ Password inserita
+[2026-04-03T12:56:28.946Z] [DEBUG] ⏳ Attesa 2000ms prima del click Login...
+[2026-04-03T12:56:31.014Z] [DEBUG] ✅ Credenziali inserite, pulsante Login pronto
+[2026-04-03T12:56:31.015Z] [INFO ] 🚀 Click su Login
+[2026-04-03T12:56:31.102Z] [DEBUG] ⏳ Attesa caricamento pagina post-login (networkidle)...
+[2026-04-03T12:56:34.147Z] [INFO ] ✅ Login inviato — pagina post-login caricata
+[2026-04-03T12:56:34.149Z] [INFO ] 🎯 Selezione gruppo: Testing Tech Support
+[2026-04-03T12:56:34.913Z] [DEBUG] ⏳ Attesa caricamento home portale...
+[2026-04-03T12:56:44.168Z] [INFO ] ✅ Gruppo selezionato — home portale caricata
+[2026-04-03T12:56:44.169Z] [INFO ] 🎉 Login completato con successo
+[2026-04-03T12:56:44.248Z] [INFO ] ✅ Verifica login: OK
+[2026-04-03T12:56:44.250Z] [INFO ] ===========================================
+[2026-04-03T12:56:44.251Z] [INFO ] INIZIO CREAZIONE TICKET
+[2026-04-03T12:56:44.252Z] [INFO ]   Scenario: CCC_264_CC
+[2026-04-03T12:56:44.254Z] [INFO ]   TAG:      BF_20260408
+[2026-04-03T12:56:44.255Z] [INFO ]   Ambiente: CONSOLIDATO
+[2026-04-03T12:56:44.256Z] [INFO ]   Sistema:  DBSS-CHF
+[2026-04-03T12:56:44.257Z] [INFO ]   Priorita: DISSERVIZIO BLOCCANTE PER TEST AUTOMATION
+[2026-04-03T12:56:44.258Z] [INFO ] ===========================================
+[2026-04-03T12:56:44.259Z] [INFO ] Navigazione verso: Nuova Richiesta IAT
+[2026-04-03T12:56:44.260Z] [DEBUG] Inizializzazione frame portale
+[2026-04-03T12:56:44.354Z] [DEBUG] 🖼️  Accesso al frame principale del portale
+[2026-04-03T12:56:44.356Z] [DEBUG] Frame inizializzato
+[2026-04-03T12:56:44.686Z] [INFO ] Menu IAT espanso
+[2026-04-03T12:56:47.767Z] [INFO ] Form Nuova Richiesta caricato
+[2026-04-03T12:56:47.768Z] [DEBUG] Selezione: Sistemi di QA
+[2026-04-03T12:56:47.769Z] [DEBUG] selectKendoDropDown [SistemiQA]: id="#suppCCC-insert-richiesta-Supporto" valore="Sistemi di QA"
+[2026-04-03T12:56:48.041Z] [DEBUG] [SistemiQA] widget abilitato
+[2026-04-03T12:56:48.578Z] [INFO ] [SistemiQA] selezionato: "Sistemi di QA"
+[2026-04-03T12:56:49.461Z] [DEBUG] Selezione: Sistemi CCC
+[2026-04-03T12:56:49.462Z] [DEBUG] selectKendoDropDown [SistemiCCC]: id="#suppCCC-insert-richiesta-Supporto" valore="Sistemi CCC"
+[2026-04-03T12:56:49.786Z] [DEBUG] [SistemiCCC] widget abilitato
+[2026-04-03T12:56:50.333Z] [INFO ] [SistemiCCC] selezionato: "Sistemi CCC"
+[2026-04-03T12:56:51.970Z] [DEBUG] selectKendoDropDown [Ambiente]: id="#suppCCC-insert-richiesta-Ambiente" valore="CONSOLIDATO"
+[2026-04-03T12:56:52.215Z] [DEBUG] [Ambiente] widget abilitato
+[2026-04-03T12:56:52.717Z] [INFO ] [Ambiente] selezionato: "CONSOLIDATO"
+[2026-04-03T12:56:54.398Z] [DEBUG] selectKendoDropDown [Sistema]: id="#suppCCC-insert-richiesta-IdSistema" valore="DBSS-CHF"
+[2026-04-03T12:56:54.717Z] [DEBUG] [Sistema] widget abilitato
+[2026-04-03T12:56:55.257Z] [INFO ] [Sistema] selezionato: "DBSS-CHF"
+[2026-04-03T12:56:56.930Z] [DEBUG] selectKendoDropDown [Attivita]: id="#suppCCC-insert-richiesta-IdAttivita" valore="Attività estemporanee"
+[2026-04-03T12:56:57.223Z] [DEBUG] [Attivita] widget abilitato
+[2026-04-03T12:56:57.742Z] [INFO ] [Attivita] selezionato: "Attività estemporanee"
+[2026-04-03T12:56:58.600Z] [DEBUG] Selezione Severita: "DISSERVIZIO BLOCCANTE PER TEST AUTOMATION"
+[2026-04-03T12:56:59.394Z] [INFO ] Severita selezionata: "DISSERVIZIO BLOCCANTE PER TEST AUTOMATION" (Id: 3)
+[2026-04-03T12:57:00.260Z] [INFO ] === Recupero dati test failure: CCC_264_CC ===
+[2026-04-03T12:57:00.262Z] [INFO ] [API-1] https://mdc.telecomitalia.local:8443/e2e/results?sistema=CCC&codiceScenari=CCC_264_CC
+[2026-04-03T12:57:00.983Z] [INFO ] Filtro TAG="BF_20260408" applicato: 1 run
+[2026-04-03T12:57:00.984Z] [INFO ] Run più recente: executionScenarioId=d1e67d18-72f7-4b0d-9e88-6a6772d732a8 tag=BF_20260408
+[2026-04-03T12:57:00.985Z] [INFO ] executionItemId: 93620b54-a077-499f-86ee-820417b8f025
+[2026-04-03T12:57:00.987Z] [INFO ] [API-2] https://mdc.telecomitalia.local:8443/e2e/executions/93620b54-a077-499f-86ee-820417b8f025
+[2026-04-03T12:57:01.204Z] [INFO ] resultDescription: Errore :  ccc-wireline-carts | WCR_6020301 | Errore Tecnico Invocazione CIM ServUnicoUpsert 
+[2026-04-03T12:57:01.205Z] [INFO ] output: {"CODICEFISCALE":"FRNSVN79B08H501A","Nome_cliente":"SALVINO","Cognome_cliente":"FARINA","BID":"D1775211581575EDBA4221EA"}
+[2026-04-03T12:57:01.209Z] [INFO ] [SCREENSHOT] GET https://mdc.telecomitalia.local/files/ccc/images/screenshots/93620b54-a077-499f-86ee-820417b8f025.png
+[2026-04-03T12:57:01.483Z] [INFO ] Screenshot scaricato: C:\GIT_Repository\tim-tportal-automation\src\output\screenshots\93620b54-a077-499f-86ee-820417b8f025.png
+[2026-04-03T12:57:01.484Z] [INFO ] Dati failure recuperati — BID: D1775211581575EDBA4221EA
+[2026-04-03T12:57:01.484Z] [DEBUG] Fill Oggetto: "TEST AUTOMATION TIM : Errore :  ccc-wireline-carts | WCR_6020301 | Errore Tecnico Invocazione CIM ServUnicoUpsert"
+[2026-04-03T12:57:02.030Z] [INFO ] Oggetto compilato: "TEST AUTOMATION TIM : Errore :  ccc-wireline-carts | WCR_6020301 | Errore Tecnico Invocazione CIM ServUnicoUpsert"
+[2026-04-03T12:57:02.031Z] [DEBUG] Fill Descrizione
+[2026-04-03T12:57:02.228Z] [INFO ] Descrizione compilata
+[2026-04-03T12:57:02.229Z] [DEBUG] Fill Telefono
+[2026-04-03T12:57:02.611Z] [INFO ] Telefono compilato
+[2026-04-03T12:57:02.613Z] [INFO ] Upload allegato: C:\GIT_Repository\tim-tportal-automation\src\output\screenshots\93620b54-a077-499f-86ee-820417b8f025.png
+[2026-04-03T12:57:02.978Z] [INFO ] File impostato sull'input allegato
+[2026-04-03T12:57:03.711Z] [INFO ] Allegato impostato (widget non aggiornato visivamente)
+[2026-04-03T12:57:04.800Z] [INFO ] Click su "Inserisci richiesta"
+[2026-04-03T12:57:05.095Z] [INFO ] "Inserisci richiesta" cliccato — attendo dialog conferma...
+[2026-04-03T12:57:05.944Z] [INFO ] Dialog conferma trovato nel frame: "T-PortalConfermi l'inserimento della richiesta?OKAnnulla"
+[2026-04-03T12:57:06.141Z] [INFO ] ✅ Click OK nel dialog di conferma
+[2026-04-03T12:57:06.142Z] [INFO ] Attendo risposta Ajax Insert...
+[2026-04-03T12:57:07.017Z] [DEBUG] Risposta Ajax: {"success":"OK","codice":"CCC260024917","mailSent":true}
+[2026-04-03T12:57:07.020Z] [INFO ] ✅ Numero ticket dalla risposta Ajax: CCC260024917
+[2026-04-03T12:57:09.761Z] [INFO ] 💾 Numero ticket salvato in: src/output/ticket_number.txt
+[2026-04-03T12:57:09.763Z] [INFO ] 🎟️  Ticket Number: CCC260024917
+[2026-04-03T12:57:09.766Z] [INFO ] ===========================================
+[2026-04-03T12:57:09.767Z] [INFO ] TICKET CREATO: CCC260024917
+[2026-04-03T12:57:09.768Z] [INFO ] ===========================================
+[2026-04-03T12:57:10.002Z] [INFO ] 📸 Screenshot salvato: src\output\screenshots\2026-04-03T12-57-09-770Z_TICKET_CCC260024917.png
+[2026-04-03T12:57:10.003Z] [INFO ] TICKET_EVENT:{"ticketNumber":"CCC260024917","codiceScenario":"CCC_264_CC","tag":"BF_20260408","ambiente":"CONSOLIDATO","sistema":"DBSS-CHF","resultDescription":"Errore :  ccc-wireline-carts | WCR_6020301 | Errore Tecnico Invocazione CIM ServUnicoUpsert","bid":"D1775211581575EDBA4221EA","ultimoStepKO":"CHECK OUT","ultimoStepOK":"VETRINA CARRELLO","executionScenarioId":"d1e67d18-72f7-4b0d-9e88-6a6772d732a8","executionItemId":"93620b54-a077-499f-86ee-820417b8f025"}
+[2026-04-03T12:57:10.023Z] [INFO ] Ticket 1 completato: CCC260024917
+[2026-04-08T14:02:24.154Z] [INFO ] 📂 Lettura righe DB: C:\GIT_Repository\tim-tportal-automation\src\data\job_rows.json
+[2026-04-08T14:02:24.157Z] [INFO ] ✅ 1 righe abilitate lette dal DB
+[2026-04-08T14:02:24.157Z] [INFO ] 
+[2026-04-08T14:02:24.158Z] [INFO ] ╔══════════════════════════════════════════════════════╗
+[2026-04-08T14:02:24.159Z] [INFO ] ║   TIM T-PORTAL — Automazione Apertura Ticket         ║
+[2026-04-08T14:02:24.161Z] [INFO ] ╚══════════════════════════════════════════════════════╝
+[2026-04-08T14:02:24.163Z] [INFO ]    Portale:  https://itportal.telecomitalia.local/middleware/index.html
+[2026-04-08T14:02:24.164Z] [INFO ]    Utente:   X0231744
+[2026-04-08T14:02:24.166Z] [INFO ]    Righe DB: 1
+[2026-04-08T14:02:24.168Z] [INFO ] 
+[2026-04-08T14:02:24.813Z] [INFO ] 📂 Lettura righe DB: C:\GIT_Repository\tim-tportal-automation\src\data\job_rows.json
+[2026-04-08T14:02:24.814Z] [INFO ] ✅ 1 righe abilitate lette dal DB
+[2026-04-08T14:02:24.814Z] [INFO ] 
+[2026-04-08T14:02:24.814Z] [INFO ] ╔══════════════════════════════════════════════════════╗
+[2026-04-08T14:02:24.814Z] [INFO ] ║   TIM T-PORTAL — Automazione Apertura Ticket         ║
+[2026-04-08T14:02:24.815Z] [INFO ] ╚══════════════════════════════════════════════════════╝
+[2026-04-08T14:02:24.815Z] [INFO ]    Portale:  https://itportal.telecomitalia.local/middleware/index.html
+[2026-04-08T14:02:24.815Z] [INFO ]    Utente:   X0231744
+[2026-04-08T14:02:24.815Z] [INFO ]    Righe DB: 1
+[2026-04-08T14:02:24.816Z] [INFO ] 
+[2026-04-08T14:02:45.177Z] [INFO ] 
+[2026-04-08T14:02:45.179Z] [INFO ] ━━━ TICKET 1/1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[2026-04-08T14:02:45.180Z] [INFO ] 🌐 Navigazione verso: https://itportal.telecomitalia.local/middleware/index.html
+[2026-04-08T14:02:48.426Z] [DEBUG] ⏳ Attesa campo Username visibile...
+[2026-04-08T14:02:50.559Z] [INFO ] ✅ Pagina di login caricata e pronta
+[2026-04-08T14:02:50.562Z] [INFO ] 🔑 Inserimento credenziali per: X0231744
+[2026-04-08T14:02:50.724Z] [DEBUG] ✅ Username inserito: X0231744
+[2026-04-08T14:02:51.408Z] [DEBUG] ✅ Password inserita
+[2026-04-08T14:02:51.408Z] [DEBUG] ⏳ Attesa 2000ms prima del click Login...
+[2026-04-08T14:02:53.502Z] [DEBUG] ✅ Credenziali inserite, pulsante Login pronto
+[2026-04-08T14:02:53.506Z] [INFO ] 🚀 Click su Login
+[2026-04-08T14:02:53.602Z] [DEBUG] ⏳ Attesa caricamento pagina post-login (networkidle)...
+[2026-04-08T14:02:56.636Z] [INFO ] ✅ Login inviato — pagina post-login caricata
+[2026-04-08T14:02:56.638Z] [INFO ] 🎯 Selezione gruppo: Testing Tech Support
+[2026-04-08T14:02:57.425Z] [DEBUG] ⏳ Attesa caricamento home portale...
+[2026-04-08T14:03:04.952Z] [INFO ] ✅ Gruppo selezionato — home portale caricata
+[2026-04-08T14:03:04.953Z] [INFO ] 🎉 Login completato con successo
+[2026-04-08T14:03:05.044Z] [INFO ] ✅ Verifica login: OK
+[2026-04-08T14:03:05.046Z] [INFO ] ===========================================
+[2026-04-08T14:03:05.047Z] [INFO ] INIZIO CREAZIONE TICKET
+[2026-04-08T14:03:05.048Z] [INFO ]   Scenario: CCC_1115_DEALER
+[2026-04-08T14:03:05.050Z] [INFO ]   TAG:      BF_20260408
+[2026-04-08T14:03:05.051Z] [INFO ]   Ambiente: CONSOLIDATO
+[2026-04-08T14:03:05.052Z] [INFO ]   Sistema:  DBSS-CHF
+[2026-04-08T14:03:05.053Z] [INFO ]   Priorita: DISSERVIZIO BLOCCANTE PER TEST AUTOMATION
+[2026-04-08T14:03:05.054Z] [INFO ] ===========================================
+[2026-04-08T14:03:05.056Z] [INFO ] Navigazione verso: Nuova Richiesta IAT
+[2026-04-08T14:03:05.057Z] [DEBUG] Inizializzazione frame portale
+[2026-04-08T14:03:05.148Z] [DEBUG] 🖼️  Accesso al frame principale del portale
+[2026-04-08T14:03:05.150Z] [DEBUG] Frame inizializzato
+[2026-04-08T14:03:05.454Z] [INFO ] Menu IAT espanso
+[2026-04-08T14:03:08.536Z] [INFO ] Form Nuova Richiesta caricato
+[2026-04-08T14:03:08.538Z] [DEBUG] Selezione: Sistemi di QA
+[2026-04-08T14:03:08.540Z] [DEBUG] selectKendoDropDown [SistemiQA]: id="#suppCCC-insert-richiesta-Supporto" valore="Sistemi di QA"
+[2026-04-08T14:03:08.825Z] [DEBUG] [SistemiQA] widget abilitato
+[2026-04-08T14:03:09.366Z] [INFO ] [SistemiQA] selezionato: "Sistemi di QA"
+[2026-04-08T14:03:10.228Z] [DEBUG] Selezione: Sistemi CCC
+[2026-04-08T14:03:10.229Z] [DEBUG] selectKendoDropDown [SistemiCCC]: id="#suppCCC-insert-richiesta-Supporto" valore="Sistemi CCC"
+[2026-04-08T14:03:10.533Z] [DEBUG] [SistemiCCC] widget abilitato
+[2026-04-08T14:03:11.057Z] [INFO ] [SistemiCCC] selezionato: "Sistemi CCC"
+[2026-04-08T14:03:12.777Z] [DEBUG] selectKendoDropDown [Ambiente]: id="#suppCCC-insert-richiesta-Ambiente" valore="CONSOLIDATO"
+[2026-04-08T14:03:13.053Z] [DEBUG] [Ambiente] widget abilitato
+[2026-04-08T14:03:13.548Z] [INFO ] [Ambiente] selezionato: "CONSOLIDATO"
+[2026-04-08T14:03:15.227Z] [DEBUG] selectKendoDropDown [Sistema]: id="#suppCCC-insert-richiesta-IdSistema" valore="DBSS-CHF"
+[2026-04-08T14:03:15.473Z] [DEBUG] [Sistema] widget abilitato
+[2026-04-08T14:03:16.016Z] [INFO ] [Sistema] selezionato: "DBSS-CHF"
+[2026-04-08T14:03:17.761Z] [DEBUG] selectKendoDropDown [Attivita]: id="#suppCCC-insert-richiesta-IdAttivita" valore="Attività estemporanee"
+[2026-04-08T14:03:18.062Z] [DEBUG] [Attivita] widget abilitato
+[2026-04-08T14:03:18.598Z] [INFO ] [Attivita] selezionato: "Attività estemporanee"
+[2026-04-08T14:03:19.468Z] [DEBUG] Selezione Severita: "DISSERVIZIO BLOCCANTE PER TEST AUTOMATION"
+[2026-04-08T14:03:20.305Z] [INFO ] Severita selezionata: "DISSERVIZIO BLOCCANTE PER TEST AUTOMATION" (Id: 3)
+[2026-04-08T14:03:21.182Z] [INFO ] === Recupero dati test failure: CCC_1115_DEALER ===
+[2026-04-08T14:03:21.184Z] [INFO ] [API-1] https://mdc.telecomitalia.local:8443/e2e/results?sistema=CCC&codiceScenari=CCC_1115_DEALER
+[2026-04-08T14:03:22.559Z] [INFO ] Filtro TAG="BF_20260408" applicato: 14 run
+[2026-04-08T14:03:22.562Z] [INFO ] Run più recente: executionScenarioId=21f17cac-2a67-486b-a441-cd5400773127 tag=BF_20260408
+[2026-04-08T14:03:22.564Z] [INFO ] executionItemId: 44d88986-9648-4696-93ef-399e97bcca2e
+[2026-04-08T14:03:22.566Z] [INFO ] [API-2] https://mdc.telecomitalia.local:8443/e2e/executions/44d88986-9648-4696-93ef-399e97bcca2e
+[2026-04-08T14:03:22.763Z] [INFO ] resultDescription: Errore :  Non è stato possibile raggiungere il server 
+[2026-04-08T14:03:22.764Z] [INFO ] output: {"CODICEFISCALE":"LSRMXN79B08H501P","Nome_cliente":"MARXIANO","Cognome_cliente":"LA SORDA"}
+[2026-04-08T14:03:22.767Z] [INFO ] [SCREENSHOT] GET https://mdc.telecomitalia.local/files/ccc/images/screenshots/44d88986-9648-4696-93ef-399e97bcca2e.png
+[2026-04-08T14:03:23.281Z] [INFO ] Screenshot scaricato: C:\GIT_Repository\tim-tportal-automation\src\output\screenshots\44d88986-9648-4696-93ef-399e97bcca2e.png
+[2026-04-08T14:03:23.282Z] [INFO ] Dati failure recuperati — BID: 
+[2026-04-08T14:03:23.285Z] [DEBUG] Fill Oggetto: "TEST AUTOMATION TIM : Errore :  Non è stato possibile raggiungere il server"
+[2026-04-08T14:03:23.782Z] [INFO ] Oggetto compilato: "TEST AUTOMATION TIM : Errore :  Non è stato possibile raggiungere il server"
+[2026-04-08T14:03:23.784Z] [DEBUG] Fill Descrizione
+[2026-04-08T14:03:23.985Z] [INFO ] Descrizione compilata
+[2026-04-08T14:03:23.986Z] [DEBUG] Fill Telefono
+[2026-04-08T14:03:24.368Z] [INFO ] Telefono compilato
+[2026-04-08T14:03:24.370Z] [INFO ] Upload allegato: C:\GIT_Repository\tim-tportal-automation\src\output\screenshots\44d88986-9648-4696-93ef-399e97bcca2e.png
+[2026-04-08T14:03:24.792Z] [INFO ] File impostato sull'input allegato
+[2026-04-08T14:03:25.517Z] [INFO ] Allegato impostato (widget non aggiornato visivamente)
+[2026-04-08T14:03:26.572Z] [INFO ] Click su "Inserisci richiesta"
+[2026-04-08T14:03:26.917Z] [INFO ] "Inserisci richiesta" cliccato — attendo dialog conferma...
+[2026-04-08T14:03:27.793Z] [INFO ] Dialog conferma trovato nel frame: "T-PortalConfermi l'inserimento della richiesta?OKAnnulla"
+[2026-04-08T14:03:27.975Z] [INFO ] ✅ Click OK nel dialog di conferma
+[2026-04-08T14:03:27.976Z] [INFO ] Attendo risposta Ajax Insert...
+[2026-04-08T14:03:28.914Z] [DEBUG] Risposta Ajax: {"success":"OK","codice":"CCC260025001","mailSent":true}
+[2026-04-08T14:03:28.916Z] [INFO ] ✅ Numero ticket dalla risposta Ajax: CCC260025001
+[2026-04-08T14:03:31.716Z] [INFO ] 💾 Numero ticket salvato in: src/output/ticket_number.txt
+[2026-04-08T14:03:31.717Z] [INFO ] 🎟️  Ticket Number: CCC260025001
+[2026-04-08T14:03:31.719Z] [INFO ] ===========================================
+[2026-04-08T14:03:31.719Z] [INFO ] TICKET CREATO: CCC260025001
+[2026-04-08T14:03:31.720Z] [INFO ] ===========================================
+[2026-04-08T14:03:31.960Z] [INFO ] 📸 Screenshot salvato: src\output\screenshots\2026-04-08T14-03-31-721Z_TICKET_CCC260025001.png
+[2026-04-08T14:03:31.961Z] [INFO ] TICKET_EVENT:{"ticketNumber":"CCC260025001","codiceScenario":"CCC_1115_DEALER","tag":"BF_20260408","ambiente":"CONSOLIDATO","sistema":"DBSS-CHF","resultDescription":"Errore :  Non è stato possibile raggiungere il server","bid":"","ultimoStepKO":"OK","ultimoStepOK":"ACCOGLIENZA","executionScenarioId":"21f17cac-2a67-486b-a441-cd5400773127","executionItemId":"44d88986-9648-4696-93ef-399e97bcca2e"}
+[2026-04-08T14:03:31.976Z] [INFO ] Ticket 1 completato: CCC260025001

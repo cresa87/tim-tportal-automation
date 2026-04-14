@@ -1,0 +1,39 @@
+{
+  "tportal": {
+    "username": "",
+    "password": ""
+  },
+  "mail": {
+    "smtpHost": "smtp.office365.com",
+    "smtpPort": 587,
+    "smtpSecure": false,
+    "mittente": "",
+    "passwordMail": "",
+    "to": [
+      "dl.ta.coll.ccc.aub@aubay.online",
+      "dl.it.ta.collaudo@telecomitalia.it"
+    ],
+    "cc": [
+      "giuliano.dimartino@telecomitalia.it",
+      "michele.prisco@telecomitalia.it",
+      "antonio.rega@guest.telecomitalia.it",
+      "mohammed.fakir@aubay.it",
+      "rosario.chiantese@telecomitalia.it",
+      "raffaele.spagnuolo@telecomitalia.it",
+      "fabio.caccia@telecomitalia.it",
+      "luigi.delloste@telecomitalia.it",
+      "riccardo.cocca@telecomitalia.it",
+      "antonio.castiglia@telecomitalia.it",
+      "barbara.salvatori@telecomitalia.it",
+      "roberto.ditullio@telecomitalia.it",
+      "costantino.genangeli@capgemini.com",
+      "maurizio.dicarlo@telecomitalia.it",
+      "andrea.costa@aubay.it",
+      "marcello.lambiase@aubay.it",
+      "tommaso.staiano@guest.telecomitalia.it",
+      "sonia.digioia@aubay.it",
+      "flavio.dario@telecomitalia.it"
+    ],
+    "nomeMittente": ""
+  }
+}

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIM T-PORTAL — Automation</title>
+<style>
+  /* ── Reset & Base ─────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:       #002b7f;
+    --blue-light: #0050c8;
+    --blue-bg:    #e8eef8;
+    --red:        #cc0000;
+    --red-light:  #fff0f0;
+    --green:      #1a7a1a;
+    --green-light:#f0fff0;
+    --yellow:     #b06000;
+    --yellow-light:#fffbe6;
+    --gray-1:     #f4f6fb;
+    --gray-2:     #e0e6f0;
+    --gray-3:     #b0bcd0;
+    --gray-4:     #6b7a99;
+    --text:       #1a2340;
+    --radius:     8px;
+    --shadow:     0 2px 12px rgba(0,43,127,.10);
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--gray-1);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Header ──────────────────────────────────────────────────── */
+  header {
+    background: var(--blue);
+    color: #fff;
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    position: sticky; top: 0; z-index: 100;
+  }
+  header .logo { font-size: 20px; font-weight: 700; letter-spacing: .5px; }
+  header .logo span { color: #6ea8ff; }
+  header .subtitle { font-size: 13px; opacity: .7; }
+  header .spacer { flex: 1; }
+  #status-badge {
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+  }
+  #status-badge.running { background: #1a7a1a; border-color: #2ea82e; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.7} }
+
+  /* ── Nav Tabs ────────────────────────────────────────────────── */
+  nav {
+    background: #fff;
+    border-bottom: 2px solid var(--gray-2);
+    display: flex;
+    padding: 0 24px;
+    gap: 4px;
+  }
+  nav button {
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-4);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .15s, border-color .15s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  nav button:hover { color: var(--blue-light); }
+  nav button.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+  nav button .badge {
+    background: var(--blue); color: #fff; border-radius: 10px;
+    font-size: 11px; padding: 1px 6px; font-weight: 700;
+  }
+
+  /* ── Tab Content ─────────────────────────────────────────────── */
+  .tab { display: none; padding: 24px; max-width: 1400px; margin: 0 auto; }
+  .tab.active { display: block; }
+
+  /* ── Cards ───────────────────────────────────────────────────── */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-2);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 20px;
+    background: var(--gray-1);
+    border-bottom: 1px solid var(--gray-2);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-header h3 { font-size: 14px; font-weight: 600; color: var(--blue); }
+  .card-header .spacer { flex: 1; }
+  .card-body { padding: 20px; }
+
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn {
+    padding: 9px 18px; border-radius: var(--radius); border: none;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: filter .15s, transform .1s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+  .btn-primary  { background: var(--blue); color: #fff; }
+  .btn-success  { background: var(--green); color: #fff; }
+  .btn-danger   { background: var(--red); color: #fff; }
+  .btn-ghost    { background: var(--gray-2); color: var(--text); }
+  .btn-sm       { padding: 5px 12px; font-size: 12px; }
+
+  /* ── CSV Table ───────────────────────────────────────────────── */
+  .table-wrapper { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px; }
+  thead th {
+    background: var(--blue); color: #fff;
+    padding: 10px 12px; text-align: left;
+    font-weight: 600; font-size: 12px; text-transform: uppercase;
+    letter-spacing: .4px; white-space: nowrap;
+  }
+  thead th:first-child { width: 36px; }
+  tbody tr { border-bottom: 1px solid var(--gray-2); }
+  tbody tr:hover { background: var(--blue-bg); }
+  tbody td { padding: 0; }
+
+  td input, td select, td textarea {
+    width: 100%; border: none; background: transparent;
+    padding: 8px 10px; font-size: 13px; color: var(--text);
+    font-family: inherit; outline: none;
+  }
+  td input:focus, td select:focus, td textarea:focus {
+    background: #fffbea; outline: 2px solid var(--blue-light);
+    outline-offset: -2px;
+  }
+  td textarea { resize: vertical; min-height: 38px; max-height: 120px; }
+  td select { cursor: pointer; }
+
+  .row-num {
+    width: 36px; text-align: center; color: var(--gray-3);
+    font-size: 12px; font-weight: 600; user-select: none;
+    padding: 8px 4px !important;
+  }
+  .row-actions { width: 36px; text-align: center; }
+  .del-btn {
+    border: none; background: none; cursor: pointer;
+    color: var(--gray-3); font-size: 16px; line-height: 1;
+    padding: 4px 8px; border-radius: 4px;
+    transition: color .15s, background .15s;
+  }
+  .del-btn:hover { color: var(--red); background: var(--red-light); }
+
+  /* ── Esecuzione Tab ──────────────────────────────────────────── */
+  .run-controls {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .run-controls label { font-size: 13px; color: var(--gray-4); display: flex; align-items: center; gap: 6px; }
+  .run-controls input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; }
+
+  #log-container {
+    background: #0f1117;
+    border-radius: var(--radius);
+    height: 500px;
+    overflow-y: auto;
+    padding: 14px 16px;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+  }
+  .log-line { display: flex; gap: 10px; }
+  .log-time { color: #5a6a8a; flex-shrink: 0; }
+  .log-level { width: 54px; flex-shrink: 0; font-weight: 700; text-align: center; border-radius: 3px; padding: 0 4px; }
+  .log-msg  { color: #c8d0e0; word-break: break-word; flex: 1; }
+
+  .log-level.INFO    { color: #4ea8ff; }
+  .log-level.SUCCESS { color: #4ade80; }
+  .log-level.WARN    { color: #fbbf24; }
+  .log-level.ERROR   { color: #f87171; }
+  .log-level.DEBUG   { color: #8b9bb0; }
+
+  .log-line.SUCCESS .log-msg { color: #4ade80; }
+  .log-line.ERROR   .log-msg { color: #f87171; }
+  .log-line.WARN    .log-msg { color: #fbbf24; }
+
+  .log-empty { color: #3a4a6a; text-align: center; padding: 60px 0; font-size: 14px; }
+
+  /* ── Ticket Banner ───────────────────────────────────────────── */
+  #ticket-banner {
+    display: none; margin-bottom: 16px;
+    background: var(--green-light); border: 2px solid var(--green);
+    border-radius: var(--radius); padding: 16px 20px;
+    font-size: 15px; font-weight: 600; color: var(--green);
+    animation: slideIn .3s ease;
+  }
+  @keyframes slideIn { from{transform:translateY(-10px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+  /* ── Storico Tab ─────────────────────────────────────────────── */
+  .history-empty { text-align: center; padding: 60px 0; color: var(--gray-4); font-size: 14px; }
+
+  /* Sezione TAG */
+  .tag-section { margin-bottom: 24px; }
+  .tag-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; cursor: pointer; user-select: none;
+    background: var(--blue-bg); border: 1px solid var(--gray-2);
+    border-radius: var(--radius); margin-bottom: 10px;
+    transition: background .15s;
+  }
+  .tag-header:hover { background: #dae4f5; }
+  .tag-label {
+    font-size: 15px; font-weight: 700; color: var(--blue);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tag-label .tag-pill {
+    background: var(--blue); color: #fff;
+    padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+  .tag-count { font-size: 13px; color: var(--gray-4); }
+  .tag-toggle { margin-left: auto; font-size: 18px; color: var(--gray-4); transition: transform .2s; }
+  .tag-toggle.open { transform: rotate(180deg); }
+  .tag-body { display: none; }
+  .tag-body.open { display: block; }
+
+  /* Tabella errori dentro ogni TAG */
+  .error-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .error-table thead th {
+    background: var(--blue); color: #fff;
+    padding: 8px 12px; text-align: left;
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .4px;
+  }
+  .error-table tbody tr { border-bottom: 1px solid var(--gray-2); transition: background .1s; }
+  .error-table tbody tr:hover { background: var(--blue-bg); }
+  .error-table td { padding: 10px 12px; vertical-align: top; }
+  .error-table .td-ticket { font-weight: 700; color: var(--blue); white-space: nowrap; }
+  .error-table .td-desc { max-width: 380px; }
+  .error-table .td-desc .desc-text {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; color: var(--text);
+  }
+  .error-table .td-desc .desc-text.expanded { display: block; -webkit-line-clamp: unset; }
+  .expand-btn {
+    font-size: 11px; color: var(--blue-light); background: none; border: none;
+    cursor: pointer; padding: 2px 0; margin-top: 3px; display: block;
+  }
+  .error-table .td-meta { font-size: 11px; color: var(--gray-4); white-space: nowrap; }
+  .error-table .td-bid { font-family: monospace; font-size: 12px; color: var(--gray-4); }
+  .error-table .td-step { font-size: 11px; color: var(--gray-4); }
+  .step-ko { color: var(--red); font-weight: 600; }
+  .step-ok { color: var(--green); }
+
+  /* Filtri storico */
+  .history-filters {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .history-filters input, .history-filters select {
+    padding: 7px 12px; border: 1px solid var(--gray-2); border-radius: var(--radius);
+    font-size: 13px; background: #fff; color: var(--text); outline: none;
+  }
+  .history-filters input:focus, .history-filters select:focus {
+    border-color: var(--blue-light); box-shadow: 0 0 0 2px rgba(0,80,200,.15);
+  }
+
+  /* ── Notifica toast ──────────────────────────────────────────── */
+  #toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--blue); color: #fff;
+    padding: 12px 20px; border-radius: var(--radius);
+    font-size: 13px; font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    transform: translateY(80px); opacity: 0;
+    transition: transform .3s, opacity .3s;
+    z-index: 999; max-width: 320px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast.error { background: var(--red); }
+  #toast.success { background: var(--green); }
+
+  /* ── Misc ────────────────────────────────────────────────────── */
+  .section-title {
+    font-size: 13px; font-weight: 600; color: var(--gray-4);
+    text-transform: uppercase; letter-spacing: .6px;
+    margin-bottom: 12px;
+  }
+  .flex { display: flex; gap: 12px; align-items: center; }
+  .flex-wrap { flex-wrap: wrap; }
+  .mb-4 { margin-bottom: 16px; }
+  .mt-4 { margin-top: 16px; }
+  .text-sm { font-size: 12px; color: var(--gray-4); }
+  hr.divider { border: none; border-top: 1px solid var(--gray-2); margin: 20px 0; }
+
+  /* ── Summary bar ─────────────────────────────────────────────── */
+  .summary-bar {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .summary-item {
+    background: #fff; border: 1px solid var(--gray-2); border-radius: var(--radius);
+    padding: 12px 18px; flex: 1; min-width: 120px;
+  }
+  .summary-item .val { font-size: 28px; font-weight: 700; color: var(--blue); }
+  .summary-item .lbl { font-size: 12px; color: var(--gray-4); margin-top: 2px; }
+
+  /* ── Impostazioni ────────────────────────────────────────────── */
+  .settings-section { margin-bottom: 28px; }
+  .settings-section h3 { font-size:14px;font-weight:600;color:var(--blue);margin-bottom:14px;
+    padding-bottom:8px;border-bottom:2px solid var(--blue-bg); }
+  .form-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px; }
+  .form-group { display:flex;flex-direction:column;gap:4px; }
+  .form-group label { font-size:12px;font-weight:600;color:var(--gray-4);text-transform:uppercase;letter-spacing:.4px; }
+  .form-group input, .form-group textarea {
+    padding:9px 12px;border:1px solid var(--gray-2);border-radius:var(--radius);
+    font-size:13px;font-family:inherit;color:var(--text);outline:none;background:#fff;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color:var(--blue-light);box-shadow:0 0 0 2px rgba(0,80,200,.12);
+  }
+  .form-group textarea { resize:vertical;min-height:80px; }
+  .form-group .hint { font-size:11px;color:var(--gray-3);margin-top:2px; }
+
+  /* Mail badge nello storico */
+  .mail-sent-badge {
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--green-light);color:var(--green);
+    border:1px solid var(--green);border-radius:20px;
+    font-size:11px;font-weight:600;padding:2px 8px;
+  }
+  .btn-mail { background:#0050c8;color:#fff; }
+  .btn-mail:hover { background:#003d99; }
+
+  /* Modal anteprima mail */
+  .modal-overlay {
+    position:fixed;inset:0;background:rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;z-index:200;
+  }
+  .modal-box {
+    background:#fff;border-radius:var(--radius);
+    width:min(720px,95vw);max-height:88vh;
+    display:flex;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,.3);
+    overflow:hidden;
+  }
+  .modal-header {
+    padding:14px 20px;background:var(--blue);color:#fff;
+    display:flex;align-items:center;gap:10px;
+  }
+  .modal-header h3 { font-size:15px;font-weight:600;flex:1;margin:0; }
+  .modal-header button { background:none;border:none;color:#fff;font-size:20px;cursor:pointer;opacity:.7; }
+  .modal-header button:hover { opacity:1; }
+  .modal-body { padding:20px;overflow-y:auto;flex:1; }
+  .mail-subject-preview { background:var(--blue-bg);border:1px solid var(--gray-2);
+    border-radius:var(--radius);padding:10px 14px;font-size:13px;font-weight:600;
+    color:var(--blue);margin-bottom:14px; }
+  .mail-body-preview { border:1px solid var(--gray-2);border-radius:var(--radius);
+    padding:0;overflow:hidden;font-size:13px; }
+  .modal-footer { padding:14px 20px;border-top:1px solid var(--gray-2);
+    display:flex;justify-content:flex-end;gap:10px;background:var(--gray-1); }
+
+  @media (max-width: 600px) {
+    nav button span { display: none; }
+    .tab { padding: 16px; }
+    header .subtitle { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────────── -->
+<header>
+  <div class="logo">TIM <span>T-PORTAL</span></div>
+  <div class="subtitle">Automation Dashboard</div>
+  <div class="spacer"></div>
+  <div id="ws-indicator" style="width:8px;height:8px;border-radius:50%;background:#f87171;margin-right:4px" title="WebSocket"></div>
+  <div id="status-badge">● Inattivo</div>
+  <div id="user-badge" style="padding:3px 10px;border-radius:20px;font-size:11px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:none">
+    👤 <span id="user-badge-text"></span>
+  </div>
+</header>
+
+<!-- ── Nav ─────────────────────────────────────────────────────────── -->
+<nav>
+  <button class="active" onclick="showTab('tab-csv', this)">
+    📋 <span>Righe</span> <span class="badge" id="badge-rows">0</span>
+  </button>
+  <button onclick="showTab('tab-run', this)">
+    ▶️ <span>Esecuzione</span>
+  </button>
+  <button onclick="showTab('tab-history', this)">
+    🎟️ <span>Storico Ticket</span> <span class="badge" id="badge-history">0</span>
+  </button>
+  <button onclick="showTab('tab-settings', this)">
+    ⚙️ <span>Impostazioni</span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 1 — CSV EDITOR                                                -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="tab-csv" class="tab active">
+
+  <div class="flex mb-4 flex-wrap" style="gap:10px">
+    <button class="btn btn-primary" onclick="addRow()">＋ Aggiungi riga</button>
+    <button class="btn btn-ghost"   onclick="loadCsv()">↻ Ricarica</button>
+    <button class="btn btn-success" onclick="saveRows()">💾 Salva nel DB</button>
+    <div class="spacer"></div>
+    <span class="text-sm" id="rows-status">Caricamento...</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Righe da elaborare (DB)</h3>
+      <div class="spacer"></div>
+      <span class="text-sm" id="row-count">0 righe</span>
+    </div>
+    <div class="table-wrapper">
+      <table id="rows-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Sistemi</th>
+            <th>Ambiente</th>
+            <th>Sistema</th>
+            <th>Attività</th>
+            <th>Priorità</th>
+            <th>Codice Scenario</th>
+            <th>TAG</th>
+            <th>Descrizione Base</th>
+            <th>Telefono</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="text-sm mt-4" style="color:var(--gray-4)">
+    💡 Modifica le celle direttamente nella tabella, poi clicca <strong>Salva</strong>. I dati vengono salvati nel DB SQLite (<code>src/data/automation.db</code>).
+    I campi <em>Oggetto</em> e <em>Allegato</em> vengono generati automaticamente dall'API E2E.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 2 — ESECUZIONE                                                -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="tab-run" class="tab">
+
+  <div id="ticket-banner">🎟️ Ticket creato: <span id="ticket-number">—</span></div>
+
+  <div class="run-controls mb-4">
+    <button class="btn btn-success" id="btn-run" onclick="startRun()">▶ Avvia Test</button>
+    <button class="btn btn-danger"  id="btn-stop" onclick="stopRun()" disabled>⏹ Ferma</button>
+    <label>
+      <input type="checkbox" id="chk-headed" checked>
+      Browser visibile
+    </label>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost btn-sm" onclick="clearLogs()">🗑 Pulisci log</button>
+    <button class="btn btn-ghost btn-sm" onclick="scrollToBottom()">⬇ Fine log</button>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Log in tempo reale</h3>
+      <div class="spacer"></div>
+      <label style="font-size:12px;display:flex;align-items:center;gap:6px;color:var(--gray-4)">
+        <input type="checkbox" id="chk-autoscroll" checked style="width:14px;height:14px">
+        Auto-scroll
+      </label>
+    </div>
+    <div id="log-container">
+      <div class="log-empty" id="log-empty">
+        Nessun log. Clicca <strong>Avvia Test</strong> per iniziare.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 3 — STORICO                                                   -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="tab-history" class="tab">
+
+  <div class="flex mb-4 flex-wrap">
+    <h2 style="font-size:16px;font-weight:600">Storico ticket per TAG ed errore</h2>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost btn-sm" onclick="loadHistory()">↻ Aggiorna</button>
+    <button class="btn btn-danger  btn-sm" onclick="clearHistory()">🗑 Svuota storico</button>
+  </div>
+
+  <!-- KPI bar -->
+  <div class="summary-bar mb-4">
+    <div class="summary-item">
+      <div class="val" id="stat-total">0</div>
+      <div class="lbl">Ticket totali</div>
+    </div>
+    <div class="summary-item">
+      <div class="val" id="stat-today">0</div>
+      <div class="lbl">Oggi</div>
+    </div>
+    <div class="summary-item">
+      <div class="val" id="stat-week">0</div>
+      <div class="lbl">Questa settimana</div>
+    </div>
+    <div class="summary-item">
+      <div class="val" id="stat-tags">0</div>
+      <div class="lbl">TAG distinti</div>
+    </div>
+    <div class="summary-item">
+      <div class="val" id="stat-errors">0</div>
+      <div class="lbl">Tipologie errore</div>
+    </div>
+  </div>
+
+  <!-- Filtri -->
+  <div class="history-filters">
+    <input type="text" id="filter-search" placeholder="🔍  Cerca ticket, errore, BID..." oninput="applyFilters()" style="flex:1;min-width:200px">
+    <select id="filter-tag" onchange="applyFilters()">
+      <option value="">Tutti i TAG</option>
+    </select>
+    <select id="filter-scenario" onchange="applyFilters()">
+      <option value="">Tutti gli scenari</option>
+    </select>
+    <button class="btn btn-ghost btn-sm" onclick="resetFilters()">✕ Reset filtri</button>
+  </div>
+
+  <!-- Prospetto raggruppato per TAG -->
+  <div id="history-container">
+    <div class="history-empty">Nessun ticket nello storico.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TAB 4 — IMPOSTAZIONI                                              -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="tab-settings" class="tab">
+
+  <div class="flex mb-4 flex-wrap">
+    <h2 style="font-size:16px;font-weight:600">Impostazioni</h2>
+  </div>
+
+  <!-- ── SEZIONE UTENZE T-PORTAL ───────────────────────────────────── -->
+  <div class="card settings-section mb-4">
+    <div class="card-header">
+      <h3>🔐 Utenze T-Portal</h3>
+      <div class="spacer"></div>
+      <button class="btn btn-primary btn-sm" onclick="showAddTportalUser()">＋ Aggiungi utenza</button>
+    </div>
+    <div class="card-body">
+      <!-- Selezione utenza attiva -->
+      <div class="form-grid mb-4">
+        <div class="form-group">
+          <label>Utenza attiva</label>
+          <select id="s-tportal-select" onchange="onTportalUserChange(this.value)" style="width:100%">
+            <option value="">— seleziona un'utenza —</option>
+          </select>
+          <span class="hint">L'utenza selezionata viene usata per il login al portale</span>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="s-tportal-pass-display" placeholder="••••••••" disabled style="background:var(--gray-1)">
+          <span class="hint">Visualizzazione mascherata — modifica tramite "Aggiungi utenza"</span>
+        </div>
+      </div>
+      <!-- Lista utenze salvate -->
+      <div id="tportal-users-list" style="display:none">
+        <div class="section-title">Utenze salvate</div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px" id="tportal-users-table">
+          <thead><tr style="background:var(--blue);color:#fff">
+            <th style="padding:8px 12px;text-align:left">Username</th>
+            <th style="padding:8px 12px;text-align:left">Note</th>
+            <th style="padding:8px 12px;width:80px"></th>
+          </tr></thead>
+          <tbody id="tportal-users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form aggiunta/modifica utenza (nascosto) -->
+  <div id="tportal-user-form" class="card mb-4" style="display:none;border:2px solid var(--blue)">
+    <div class="card-header" style="background:var(--blue-bg)">
+      <h3 id="tportal-form-title">Aggiungi utenza T-Portal</h3>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="f-tportal-user" placeholder="es. X0231744" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="f-tportal-pass" placeholder="Password T-Portal" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label>Note (opzionale)</label>
+          <input type="text" id="f-tportal-note" placeholder="es. Account testing">
+        </div>
+      </div>
+      <div class="flex mt-4" style="gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="hideTportalForm()">Annulla</button>
+        <button class="btn btn-primary" onclick="saveTportalUser()">💾 Salva utenza</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEZIONE PROFILI EMAIL ──────────────────────────────────────── -->
+  <div class="card settings-section mb-4">
+    <div class="card-header">
+      <h3>📧 Profili Email</h3>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost btn-sm" onclick="testSmtp()" id="btn-test-smtp">🔌 Test</button>
+      <button class="btn btn-primary btn-sm" onclick="showAddMailProfile()">＋ Aggiungi profilo</button>
+    </div>
+    <div class="card-body">
+      <!-- Selezione profilo attivo -->
+      <div class="form-grid mb-4">
+        <div class="form-group">
+          <label>Profilo email attivo</label>
+          <select id="s-mail-select" onchange="onMailProfileChange(this.value)" style="width:100%">
+            <option value="">— seleziona un profilo —</option>
+          </select>
+          <span class="hint">Il profilo selezionato viene usato per l'invio mail</span>
+        </div>
+        <div class="form-group">
+          <label>Mittente</label>
+          <input type="text" id="s-mail-from-display" placeholder="—" disabled style="background:var(--gray-1)">
+        </div>
+      </div>
+      <!-- Lista profili -->
+      <div id="mail-profiles-list" style="display:none">
+        <div class="section-title">Profili salvati</div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px" id="mail-profiles-table">
+          <thead><tr style="background:var(--blue);color:#fff">
+            <th style="padding:8px 12px;text-align:left">Nome profilo</th>
+            <th style="padding:8px 12px;text-align:left">Mittente</th>
+            <th style="padding:8px 12px;text-align:left">SMTP</th>
+            <th style="padding:8px 12px;width:80px"></th>
+          </tr></thead>
+          <tbody id="mail-profiles-tbody"></tbody>
+        </table>
+      </div>
+      <!-- Risultato test -->
+      <div id="smtp-test-result" style="display:none;margin-top:14px;padding:10px 14px;border-radius:var(--radius);font-size:13px"></div>
+    </div>
+  </div>
+
+  <!-- Form aggiunta/modifica profilo email (nascosto) -->
+  <div id="mail-profile-form" class="card mb-4" style="display:none;border:2px solid var(--blue)">
+    <div class="card-header" style="background:var(--blue-bg)">
+      <h3 id="mail-form-title">Aggiungi profilo email</h3>
+    </div>
+    <div class="card-body">
+      <!-- Provider preset -->
+      <div class="mb-4">
+        <div class="section-title">Provider predefiniti</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="applySmtpPreset('gmail')">Gmail</button>
+          <button class="btn btn-ghost btn-sm" onclick="applySmtpPreset('outlook')">Outlook/O365</button>
+          <button class="btn btn-ghost btn-sm" onclick="applySmtpPreset('yahoo')">Yahoo</button>
+          <button class="btn btn-ghost btn-sm" onclick="applySmtpPreset('custom')">Relay aziendale</button>
+        </div>
+        <div id="smtp-preset-hint" class="hint" style="margin-top:8px"></div>
+      </div>
+      <hr class="divider">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nome profilo</label>
+          <input type="text" id="f-mail-nome" placeholder="es. Santillo Crescenzo">
+          <span class="hint">Identificativo univoco del profilo</span>
+        </div>
+        <div class="form-group">
+          <label>Nome mittente</label>
+          <input type="text" id="f-mail-nome-mittente" placeholder="es. Santillo Crescenzo">
+          <span class="hint">Appare come "Nome &lt;email&gt;" nella mail</span>
+        </div>
+        <div class="form-group">
+          <label>Indirizzo email</label>
+          <input type="email" id="f-mail-from" placeholder="email@dominio.it">
+        </div>
+        <div class="form-group">
+          <label>Password / App Password</label>
+          <input type="password" id="f-mail-pass" placeholder="••••••••" autocomplete="new-password">
+          <span class="hint" id="s-mail-pass-hint">Per Gmail usa una App Password</span>
+        </div>
+        <div class="form-group">
+          <label>Server SMTP</label>
+          <input type="text" id="s-smtp-host" placeholder="smtp.gmail.com">
+        </div>
+        <div class="form-group" style="display:flex;gap:12px">
+          <div style="flex:1">
+            <label>Porta</label>
+            <input type="number" id="s-smtp-port" placeholder="587" min="1" max="65535">
+          </div>
+          <div style="flex:1">
+            <label>Sicurezza</label>
+            <select id="s-smtp-secure">
+              <option value="starttls">STARTTLS (587)</option>
+              <option value="ssl">SSL/TLS (465)</option>
+              <option value="none">Nessuna (25)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr">
+        <div class="form-group">
+          <label>TO — Destinatari</label>
+          <textarea id="f-mail-to" rows="5" placeholder="email1@dominio.it&#10;email2@dominio.it"></textarea>
+        </div>
+        <div class="form-group">
+          <label>CC — Conoscenza</label>
+          <textarea id="f-mail-cc" rows="5" placeholder="email3@dominio.it&#10;email4@dominio.it"></textarea>
+        </div>
+      </div>
+      <!-- Logo aziendale -->
+      <hr class="divider">
+      <div class="section-title">Logo aziendale (firma mail)</div>
+      <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+        <div id="logo-preview-box" style="display:none;border:1px solid var(--gray-2);border-radius:var(--radius);padding:10px;background:var(--gray-1)">
+          <img id="logo-preview-img" src="" alt="Logo" style="height:60px;width:auto;display:block">
+          <button class="btn btn-ghost btn-sm" style="margin-top:8px;width:100%" onclick="removeLogo()">✕ Rimuovi</button>
+        </div>
+        <div>
+          <label class="btn btn-ghost" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+            🖼 Carica logo
+            <input type="file" id="f-logo-input" accept="image/*" style="display:none" onchange="handleLogoUpload(this)">
+          </label>
+          <div class="hint" style="margin-top:6px">PNG, JPG, SVG — max 200KB. Verrà mostrato nella firma della mail.</div>
+        </div>
+      </div>
+      <input type="hidden" id="f-logo-base64" value="">
+      <input type="hidden" id="f-logo-mime" value="">
+
+      <div class="flex mt-4" style="gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="hideMailProfileForm()">Annulla</button>
+        <button class="btn btn-primary" onclick="saveMailProfile()">💾 Salva profilo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-sm" style="color:var(--gray-4)">
+    💡 Tutti i dati vengono salvati nel DB SQLite (<code>src/data/automation.db</code>).
+    Le credenziali T-Portal vengono anche scritte nel file <code>.env</code> per Playwright.
+  </div>
+
+</div>
+
+<!-- ── Modal anteprima mail ─────────────────────────────────────────── -->
+<div id="mail-modal" class="modal-overlay" style="display:none" onclick="closeMailModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Anteprima Mail</h3>
+      <button onclick="document.getElementById('mail-modal').style.display='none'">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="mail-subject-preview" id="modal-subject">—</div>
+      <div class="mail-body-preview">
+        <iframe id="modal-body-frame" style="width:100%;height:400px;border:none" srcdoc=""></iframe>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="document.getElementById('mail-modal').style.display='none'">Chiudi</button>
+      <button class="btn btn-mail" id="modal-send-btn" onclick="confirmSendMail()">📤 Invia Mail</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast ───────────────────────────────────────────────────────── -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<script src="app.js"></script>
+</body>
+</html>

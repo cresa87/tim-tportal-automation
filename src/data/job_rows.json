@@ -1,0 +1,18 @@
+[
+  {
+    "id": 16,
+    "sortOrder": 0,
+    "sistemi": "Sistemi CCC",
+    "ambiente": "CONSOLIDATO",
+    "sistema": "DBSS-CHF",
+    "attivita": "Attività estemporanee",
+    "priorita": "DISSERVIZIO BLOCCANTE PER TEST AUTOMATION",
+    "codiceScenario": "CCC_1115_DEALER",
+    "tag": "BF_20260408",
+    "descrizioneBase": "Salve,\nin fase di esecuzione degli script automatici abbiamo rilevato il seguente problema:",
+    "telefono": "3899759540",
+    "abilitata": 1,
+    "createdAt": "2026-04-08 14:01:54",
+    "updatedAt": "2026-04-08 14:01:54"
+  }
+]

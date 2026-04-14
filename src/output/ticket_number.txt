@@ -1,0 +1,11 @@
+=== TIM T-PORTAL — Ticket Creato ===
+Timestamp:     2026-04-08T14:03:31.713Z
+Numero Ticket: CCC260025001
+Scenario       : CCC_1115_DEALER
+TAG            : BF_20260408
+Ambiente       : CONSOLIDATO
+Sistema        : DBSS-CHF
+Priorita       : DISSERVIZIO BLOCCANTE PER TEST AUTOMATION
+BID            : 
+=====================================
+2026-04-08T14:03:31.718Z | CCC260025001 | undefined | DISSERVIZIO BLOCCANTE PER TEST AUTOMATION
